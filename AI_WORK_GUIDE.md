@@ -15,7 +15,7 @@
 
 - 제국 왕복선(ThingDefOf.Shuttle), 기타 CompShuttle 셔틀, 그 외 CompTransporter 운송기를 분류한다.
 - 제국 왕복선 적재량은 기본 설정값 2,000kg이며 옵션에서 변경할 수 있다.
-- 일반 셔틀과 비셔틀 운송기의 적재량은 별도 체크박스 및 수치로 관리한다.
+- 일반 셔틀(제국 왕복선 제외)과 비셔틀 운송기의 적재량은 별도 체크박스 및 수치로 관리한다.
 - CompProperties_Launchable의 fixedLaunchDistanceMax, fuelPerTile, minFuelCost, cooldownTicks를 체크된 경우 일괄 변경한다.
 - TransportShipDef.maxLaunchDistance는 별도 설정으로 관리한다. 이 값은 셔틀 운송선의 월드 이동/귀환 경로에 사용되므로 CompLaunchable의 발사 거리와 별개다.
 - 셔틀 Def의 CompProperties_Refuelable에서 fuelCapacity, fuelConsumptionRate, fuelConsumptionPerTickInRain, autoRefuelPercent를 변경한다.

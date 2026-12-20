@@ -70,7 +70,7 @@ namespace Lilly.ShuttlePodSettings
 
                     if (IsImperialShuttle(def) && settings.enableImperialShuttleCapacity)
                         transporter.massCapacity = Positive(settings.imperialShuttleCapacityKg, 2000f);
-                    else if (isShuttle && settings.enableOtherShuttleCapacity)
+                    else if (isShuttle && !IsImperialShuttle(def) && settings.enableOtherShuttleCapacity)
                         transporter.massCapacity = Positive(settings.otherShuttleCapacityKg, 2000f);
                     else if (!isShuttle && settings.enablePodCapacity)
                         transporter.massCapacity = Positive(settings.podCapacityKg, 1000f);
@@ -159,7 +159,7 @@ namespace Lilly.ShuttlePodSettings
                 return true;
             }
 
-            if (IsShuttleDef(def) && settings.enableOtherShuttleCapacity)
+            if (IsShuttleDef(def) && !IsImperialShuttle(def) && settings.enableOtherShuttleCapacity)
             {
                 capacity = Positive(settings.otherShuttleCapacityKg, 2000f);
                 return true;
