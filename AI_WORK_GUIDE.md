@@ -46,7 +46,11 @@
 - 실제 게임에서 제국 왕복선 호출, 맵 셔틀, 운송 포드, 모드 추가 수송기, 퀘스트 생성 셔틀을 각각 테스트해야 한다.
 - 아직 로컬 RimWorld 설치 DLL로 컴파일하거나 게임에서 실행 검증한 것은 아니다. 빌드와 플레이 테스트를 실제 수행한 후 이 문장을 갱신한다.
 
-## 5. 수정 시 확인 항목
+## 5. 최근 컴파일 수정
+
+- `ShuttlePodSettingsMod.cs`에서 `MessageTypeDefOf`를 사용하므로 `using RimWorld;`가 필요하다. 해당 타입의 1.7 소스 네임스페이스는 `RimWorld`다.
+
+## 6. 수정 시 확인 항목
 
 - RimWorld 1.7의 `Assembly-CSharp.dll` API와 실제 참조 DLL을 대조한다.
 - CompTransporter.MassCapacity getter 패치가 Harmony에서 정상 적용되는지 확인한다.
