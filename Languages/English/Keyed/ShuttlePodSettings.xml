@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <SPS_Intro>Only checked options are applied. Press Apply to update loaded shuttle and pod definitions and existing instances.</SPS_Intro>
+  <SPS_CargoSection>Cargo capacity</SPS_CargoSection>
+  <SPS_EnableImperialCapacity>Change Imperial Shuttle cargo capacity</SPS_EnableImperialCapacity>
+  <SPS_ImperialCapacity>Imperial Shuttle maximum cargo (kg)</SPS_ImperialCapacity>
+  <SPS_EnableOtherShuttleCapacity>Change cargo capacity of all other shuttles</SPS_EnableOtherShuttleCapacity>
+  <SPS_OtherShuttleCapacity>Shuttle maximum cargo (kg)</SPS_OtherShuttleCapacity>
+  <SPS_EnablePodCapacity>Change cargo capacity of all transport pods</SPS_EnablePodCapacity>
+  <SPS_PodCapacity>Pod maximum cargo (kg)</SPS_PodCapacity>
+  <SPS_CapacityTip>Enter a value greater than zero. This applies to newly created and existing transporters.</SPS_CapacityTip>
+  <SPS_OverrideQuestMassCapacity>Override quest and per-instance cargo capacity</SPS_OverrideQuestMassCapacity>
+  <SPS_OverrideQuestMassCapacityTip>When enabled, this mod's global capacity takes priority over CompTransporter.massCapacityOverride. Quest-specific capacities may be changed.</SPS_OverrideQuestMassCapacityTip>
+  <SPS_LaunchSection>Launch and travel distance</SPS_LaunchSection>
+  <SPS_EnableFixedLaunchDistance>Change maximum launch distance for all shuttles and pods</SPS_EnableFixedLaunchDistance>
+  <SPS_FixedLaunchDistance>Maximum launch distance (world tiles)</SPS_FixedLaunchDistance>
+  <SPS_EnableTransportShipRange>Change maximum travel distance for TransportShipDef</SPS_EnableTransportShipRange>
+  <SPS_TransportShipRange>Transport ship maximum distance (world tiles)</SPS_TransportShipRange>
+  <SPS_UnlimitedDistanceTip>-1 means unlimited range. 0 imposes an almost immobile limit.</SPS_UnlimitedDistanceTip>
+  <SPS_EnableFuelPerTile>Change launch fuel consumed per tile</SPS_EnableFuelPerTile>
+  <SPS_FuelPerTile>Fuel per tile</SPS_FuelPerTile>
+  <SPS_FuelPerTileTip>Enter a value greater than zero. Lower values allow longer travel with the same fuel.</SPS_FuelPerTileTip>
+  <SPS_EnableMinimumFuelCost>Change minimum launch fuel cost</SPS_EnableMinimumFuelCost>
+  <SPS_MinimumFuelCost>Minimum launch fuel</SPS_MinimumFuelCost>
+  <SPS_MinimumFuelCostTip>Set to 0 to remove the minimum fuel requirement.</SPS_MinimumFuelCostTip>
+  <SPS_EnableLaunchCooldown>Change post-launch cooldown</SPS_EnableLaunchCooldown>
+  <SPS_LaunchCooldown>Launch cooldown (ticks)</SPS_LaunchCooldown>
+  <SPS_CooldownTip>0 means no cooldown. 60 ticks equal one in-game second.</SPS_CooldownTip>
+  <SPS_ShuttleFuelSection>Shuttle fuel tanks</SPS_ShuttleFuelSection>
+  <SPS_EnableShuttleFuelCapacity>Change shuttle fuel tank capacity</SPS_EnableShuttleFuelCapacity>
+  <SPS_ShuttleFuelCapacity>Shuttle fuel tank capacity</SPS_ShuttleFuelCapacity>
+  <SPS_EnableShuttleFuelConsumption>Change shuttle fuel consumption rate</SPS_EnableShuttleFuelConsumption>
+  <SPS_ShuttleFuelConsumption>Shuttle fuel consumption rate</SPS_ShuttleFuelConsumption>
+  <SPS_EnableShuttleRainConsumption>Change shuttle fuel consumption in rain</SPS_EnableShuttleRainConsumption>
+  <SPS_ShuttleRainConsumption>Fuel consumed per tick in rain</SPS_ShuttleRainConsumption>
+  <SPS_EnableShuttleAutoRefuel>Change shuttle auto-refuel threshold</SPS_EnableShuttleAutoRefuel>
+  <SPS_ShuttleAutoRefuel>Auto-refuel threshold (0-1)</SPS_ShuttleAutoRefuel>
+  <SPS_PercentageTip>Enter a ratio from 0 to 1. For example, 0.3 means 30%.</SPS_PercentageTip>
+  <SPS_FuelPortSection>Transport pod fueling ports</SPS_FuelPortSection>
+  <SPS_FuelPortDescription>Only buildings with building.hasFuelingPort enabled are changed. Other fuel-consuming buildings are not affected.</SPS_FuelPortDescription>
+  <SPS_EnableFuelPortCapacity>Change fueling port storage capacity</SPS_EnableFuelPortCapacity>
+  <SPS_FuelPortCapacity>Fueling port maximum fuel</SPS_FuelPortCapacity>
+  <SPS_EnableFuelPortConsumption>Change fueling port fuel consumption rate</SPS_EnableFuelPortConsumption>
+  <SPS_FuelPortConsumption>Fueling port fuel consumption rate</SPS_FuelPortConsumption>
+  <SPS_EnableFuelPortAutoRefuel>Change fueling port auto-refuel threshold</SPS_EnableFuelPortAutoRefuel>
+  <SPS_FuelPortAutoRefuel>Auto-refuel threshold (0-1)</SPS_FuelPortAutoRefuel>
+  <SPS_ApplyExplanation>Press Apply after changing values. Unchecked properties are restored to the values captured when definitions finished loading.</SPS_ApplyExplanation>
+  <SPS_Apply>Apply changes</SPS_Apply>
+  <SPS_ApplyDone>Shuttle and transport pod settings applied.</SPS_ApplyDone>
+</LanguageData>

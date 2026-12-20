@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Shuttle &amp; Pod Settings</name>
+  <packageId>Lilly.ShuttlePodSettings</packageId>
+  <author>Lilly</author>
+  <url>https://github.com/RimWorldLilly/Shuttle-and-Pod-Settings</url>
+  <modIconPath>Textures/Lilly_64.png</modIconPath>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+  </loadAfter>
+  <description>셔틀과 운송 포드의 적재량, 발사 거리, 운송선 이동 거리 및 연료 관련 속성을 모드 옵션에서 일괄 변경합니다. 제국 왕복선의 기본 적재량 설정은 2,000kg이며, 일반 셔틀과 운송 포드에는 각각 별도의 용량을 지정할 수 있습니다.
+
+발사체의 최대 발사 거리, 타일당 연료 소모량, 최소 발사 연료와 재사용 대기시간을 설정할 수 있습니다. 셔틀 자체 연료통의 저장 용량·소비율·빗속 소비량·자동 보충 기준도 변경할 수 있습니다. 운송 포드가 사용하는 급유 시설은 급유 포트가 지정된 건물만 별도로 변경합니다.
+
+설정은 새로 생성되는 운송기뿐 아니라 로드된 Def를 공유하는 기존 객체에도 반영됩니다. 퀘스트가 개별 지정한 적재량을 유지할지 전역 설정으로 덮어쓸지도 선택할 수 있습니다. 체크하지 않은 속성은 게임 및 다른 모드가 제공한 초기 Def 값으로 복원됩니다.
+
+모드 옵션의 숫자를 입력한 뒤 '변경 사항 적용'을 누르세요. 자세한 속성별 적용 범위와 제한 사항은 README를 참고하세요.
+More details &amp; source code: https://github.com/RimWorldLilly/Shuttle-and-Pod-Settings#readme</description>
+  <modVersion IgnoreIfNoMatchingField="True">1.1.2</modVersion>
+</ModMetaData>
