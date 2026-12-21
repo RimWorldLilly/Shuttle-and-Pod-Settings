@@ -57,6 +57,9 @@ namespace Lilly.ShuttlePodSettings
         public bool enableFuelPortAutoRefuelPercent;
         public float fuelPortAutoRefuelPercent = 0.3f;
 
+        // When enabled, unload all eligible shuttle contents during the same unload tick.
+        public bool unloadShuttleContentsAtOnce;
+
         public override void ExposeData()
         {
             base.ExposeData();
@@ -95,6 +98,7 @@ namespace Lilly.ShuttlePodSettings
             Scribe_Values.Look(ref fuelPortConsumptionRate, "fuelPortConsumptionRate", 1f);
             Scribe_Values.Look(ref enableFuelPortAutoRefuelPercent, "enableFuelPortAutoRefuelPercent", false);
             Scribe_Values.Look(ref fuelPortAutoRefuelPercent, "fuelPortAutoRefuelPercent", 0.3f);
+            Scribe_Values.Look(ref unloadShuttleContentsAtOnce, "unloadShuttleContentsAtOnce", false);
 
             imperialShuttleCapacityKg = PositiveOrDefault(imperialShuttleCapacityKg, 2000f);
             otherShuttleCapacityKg = PositiveOrDefault(otherShuttleCapacityKg, 2000f);

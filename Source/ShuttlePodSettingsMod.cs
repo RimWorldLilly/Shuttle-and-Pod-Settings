@@ -136,6 +136,11 @@ namespace Lilly.ShuttlePodSettings
                 DrawFloatField(listing, "SPS_FuelPortAutoRefuel".Translate(), ref Data.fuelPortAutoRefuelPercent, ref fuelPortAutoRefuelBuffer, "SPS_PercentageTip".Translate());
 
             listing.GapLine();
+            listing.Label("SPS_UnloadSection".Translate());
+            listing.CheckboxLabeled("SPS_UnloadShuttleContentsAtOnce".Translate(), ref Data.unloadShuttleContentsAtOnce);
+            listing.Label("SPS_UnloadShuttleContentsAtOnceTip".Translate());
+
+            listing.GapLine();
             listing.Label("SPS_ApplyExplanation".Translate());
             Rect buttonRect = listing.GetRect(34f);
             if (Widgets.ButtonText(buttonRect, "SPS_Apply".Translate()))

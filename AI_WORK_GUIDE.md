@@ -9,7 +9,7 @@
 - 저장소: https://github.com/RimWorldLilly/Shuttle-and-Pod-Settings
 - 지원 버전: RimWorld 1.7
 - 의존성: Harmony 3.0
-- 목적: 로드된 모든 호환 셔틀·운송 포드 Def의 적재량, 발사/이동 거리, 연료 관련 수치를 모드 옵션에서 일괄 변경한다.
+- 목적: 로드된 모든 호환 셔틀·운송 포드 Def의 적재량, 발사/이동 거리, 연료 관련 수치를 변경하고 셔틀 하차 일괄 처리 옵션을 제공한다.
 
 ## 2. 현재 구현
 
@@ -22,6 +22,8 @@
 - 운송 포드의 외부 급유 시설은 ThingDef.building.hasFuelingPort가 true인 건물만 대상으로 fuelCapacity, fuelConsumptionRate, autoRefuelPercent를 변경한다.
 - 체크 해제된 값은 Def 로드 완료 후 최초 캡처한 원래 값으로 복원한다.
 - Harmony getter 패치는 사용자가 '퀘스트·개별 지정 적재량도 전역 설정으로 덮어쓰기'를 켠 경우에만 CompTransporter.massCapacityOverride보다 전역 용량을 우선시한다.
+- `unloadShuttleContentsAtOnce`가 활성화되면 `ShipJob_Unload.TickInterval`의 바닐라 하차가 실제로 하나 이상의 항목을 성공적으로 내린 직후, 같은 처리 틱에서 private `Drop()`을 반복 실행해 가능한 대상들을 연속 하차한다. 필수 탑승자 제외와 하차 우선순위는 바닐라 `Drop()`에 맡긴다.
+- 하차 일괄 옵션은 기본 비활성이다. `ActiveTransporter`의 드롭 포드 `PodOpen()`은 이미 한 번의 루프에서 내용물을 배치하므로 이 패치의 대상이 아니다.
 
 ## 3. 핵심 파일
 
@@ -31,6 +33,7 @@
 | `Source/ShuttlePodSettingsMod.cs` | 모드 등록, Harmony 시작, 설정 UI |
 | `Source/DefSettingsController.cs` | Def 탐색, 원래 값 캡처/복원, 설정 적용 및 적재량 분류 |
 | `Source/HarmonyPatches.cs` | CompTransporter.MassCapacity getter 패치 |
+| `Source/ShipJobUnloadPatch.cs` | 셔틀 하차 시 동일 틱 내 일괄 하차 처리 |
 | `Languages/Korean/Keyed/ShuttlePodSettings.xml` | 한국어 설정 UI |
 | `Languages/English/Keyed/ShuttlePodSettings.xml` | 영어 설정 UI |
 | `About/About.xml` | 메타데이터 및 기능 설명 |
@@ -40,6 +43,8 @@
 - 일반 포드 적재량은 CompTransporter를 가진 모든 비셔틀 Def를 대상으로 한다. 향후 특수 운송기가 CompTransporter를 사용하지만 포드 설정에서 제외되어야 한다는 요구가 확인되면 분류 조건을 추가한다.
 - 제국 왕복선은 ThingDefOf.Shuttle을 별도 분류한다. 기타 셔틀은 CompShuttle 컴포넌트로 검색한다.
 - CompProperties_Launchable 설정은 CompTransporter를 가진 Def에만 적용한다.
+- 하차 일괄 패치는 플레이어 셔틀의 `ShipJob_Unload`만 대상으로 한다. 드롭 포드의 `ActiveTransporter.PodOpen()`은 원래 모든 내용물을 같은 개방 처리에서 배치한다.
+- 일괄 하차는 바닐라 `Drop()`의 우선순위와 제한을 유지하고, 한 번의 `Drop()`에서 실제 컨테이너 수가 줄어든 경우에만 후속 하차를 시도한다. 장소가 막혀 배치에 실패하면 루프를 중단해 무한 반복을 방지한다.
 - 급유 시설 설정은 hasFuelingPort 플래그로 제한한다. 다른 Refuelable 건물 전체를 변경하지 않는다.
 - 개별 퀘스트 질량 설정을 전역 값으로 덮어쓰는 기능은 기본 비활성이다. 퀘스트가 지정한 특별 용량을 유지하려면 끈 상태로 둔다.
 - Def 원본 값은 LongEventHandler.ExecuteWhenFinished 시점에 한 번 캡처한다. 다른 모드가 Def 값을 더 늦게 동적으로 변경하는 경우에는 적용 순서 확인이 필요하다.
@@ -57,3 +62,4 @@
 - Def 원본 복원 시 다른 모드의 런타임 변경을 덮는 부작용이 있는지 확인한다.
 - 숫자 입력 후 적용 버튼을 누르지 않으면 현재 Def에 반영되지 않는다는 안내를 유지한다.
 - 새 설정 필드를 추가하면 ModSettingsData.ExposeData, 한국어/영어 번역, UI, README, CHANGELOG를 함께 갱신한다.
+- 하차 처리 코드를 수정할 때는 `ShipJob_Unload.Drop()`의 바닐라 하차 우선순위, `droppedThings`, `dropMode`, 공간 부족 시 재시도 동작을 보존한다.
