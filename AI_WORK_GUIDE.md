@@ -17,6 +17,7 @@
 - 제국 왕복선 적재량은 기본 설정값 2,000kg이며 옵션에서 변경할 수 있다.
 - 일반 셔틀(제국 왕복선 제외)과 비셔틀 운송기의 적재량은 별도 체크박스 및 수치로 관리한다.
 - CompProperties_Launchable의 fixedLaunchDistanceMax, fuelPerTile, minFuelCost, cooldownTicks를 체크된 경우 일괄 변경한다.
+- `CompLaunchable.CompGetGizmosExtra` Harmony postfix가 직접 목적지 발사 명령을 추가한다. 목적지 목록은 플레이어 소유 Settlement와 현재 월드의 Site를 구분해 표시하며, 1.7의 `TransportersArrivalAction_LandInSpecificCell` 및 `TransportersArrivalAction_VisitSite`로 발사·도착을 처리한다.
 - TransportShipDef.maxLaunchDistance는 별도 설정으로 관리한다. 이 값은 셔틀 운송선의 월드 이동/귀환 경로에 사용되므로 CompLaunchable의 발사 거리와 별개다.
 - 셔틀 Def의 CompProperties_Refuelable에서 fuelCapacity, fuelConsumptionRate, fuelConsumptionPerTickInRain, autoRefuelPercent를 변경한다.
 - 운송 포드의 외부 급유 시설은 ThingDef.building.hasFuelingPort가 true인 건물만 대상으로 fuelCapacity, fuelConsumptionRate, autoRefuelPercent를 변경한다.
@@ -34,6 +35,7 @@
 | `Source/DefSettingsController.cs` | Def 탐색, 원래 값 캡처/복원, 설정 적용 및 적재량 분류 |
 | `Source/HarmonyPatches.cs` | CompTransporter.MassCapacity getter 패치 |
 | `Source/ShipJobUnloadPatch.cs` | 셔틀 하차 시 동일 틱 내 일괄 하차 처리 |
+| `Source/LaunchDestinationPatch.cs` | 소유 정착지 및 퀘스트 지역 목적지 목록과 직접 발사 |
 | `Languages/Korean/Keyed/ShuttlePodSettings.xml` | 한국어 설정 UI |
 | `Languages/English/Keyed/ShuttlePodSettings.xml` | 영어 설정 UI |
 | `About/About.xml` | 메타데이터 및 기능 설명 |
@@ -48,6 +50,7 @@
 - 급유 시설 설정은 hasFuelingPort 플래그로 제한한다. 다른 Refuelable 건물 전체를 변경하지 않는다.
 - 개별 퀘스트 질량 설정을 전역 값으로 덮어쓰는 기능은 기본 비활성이다. 퀘스트가 지정한 특별 용량을 유지하려면 끈 상태로 둔다.
 - Def 원본 값은 LongEventHandler.ExecuteWhenFinished 시점에 한 번 캡처한다. 다른 모드가 Def 값을 더 늦게 동적으로 변경하는 경우에는 적용 순서 확인이 필요하다.
+- 직접 목적지 발사는 선택 시점에도 `CanLaunch`, 그룹 최소 연료/도달 거리, 목적지 진입 조건을 다시 확인한다. 정착지는 기존 맵으로 직접 착륙하고, Site는 `PawnsArrivalModeDefOf.EdgeDrop`으로 방문한다.
 - 실제 게임에서 제국 왕복선 호출, 맵 셔틀, 운송 포드, 모드 추가 수송기, 퀘스트 생성 셔틀을 각각 테스트해야 한다.
 - 아직 로컬 RimWorld 설치 DLL로 컴파일하거나 게임에서 실행 검증한 것은 아니다. 빌드와 플레이 테스트를 실제 수행한 후 이 문장을 갱신한다.
 

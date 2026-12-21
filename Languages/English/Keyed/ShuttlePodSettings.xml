@@ -50,4 +50,14 @@
   <SPS_ApplyExplanation>Press Apply to save the numeric values and checkbox states to the game's mod settings file and apply them to the currently loaded shuttle and pod definitions. Unchecked properties are restored to the values captured when definitions finished loading.</SPS_ApplyExplanation>
   <SPS_Apply>Apply changes</SPS_Apply>
   <SPS_ApplyDone>Shuttle and transport pod settings applied.</SPS_ApplyDone>
+  <SPS_LaunchToDestination>Launch to owned settlement or quest site</SPS_LaunchToDestination>
+  <SPS_LaunchToDestinationDesc>Select a player-owned settlement or an existing quest site and launch the transporter group directly.</SPS_LaunchToDestinationDesc>
+  <SPS_OwnedSettlementsHeader>Owned settlements</SPS_OwnedSettlementsHeader>
+  <SPS_QuestSitesHeader>Quest sites</SPS_QuestSitesHeader>
+  <SPS_SettlementUnavailable>No map is available or entry is currently blocked</SPS_SettlementUnavailable>
+  <SPS_SiteUnavailable>Current passengers or entry conditions do not permit visiting</SPS_SiteUnavailable>
+  <SPS_DestinationOutOfRange>Out of range with current fuel</SPS_DestinationOutOfRange>
+  <SPS_NoDestinations>No destinations to display.</SPS_NoDestinations>
+  <SPS_LaunchNotReady>The transporter group is not ready to launch.</SPS_LaunchNotReady>
+  <SPS_DestinationNoLongerAvailable>The selected destination is no longer available.</SPS_DestinationNoLongerAvailable>
 </LanguageData>

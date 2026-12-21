@@ -50,4 +50,14 @@
   <SPS_ApplyExplanation>아래 버튼을 누르면 입력한 숫자와 체크 상태를 게임 설정 파일에 저장하고, 현재 게임의 셔틀·포드 Def에도 적용합니다. 체크를 해제한 속성은 Def가 처음 로드됐을 때의 값으로 복원됩니다.</SPS_ApplyExplanation>
   <SPS_Apply>변경 사항 적용</SPS_Apply>
   <SPS_ApplyDone>셔틀 및 운송 포드 설정을 적용했습니다.</SPS_ApplyDone>
+  <SPS_LaunchToDestination>소유 정착지/퀘스트 지역으로 발사</SPS_LaunchToDestination>
+  <SPS_LaunchToDestinationDesc>플레이어 소유 정착지 또는 현재 존재하는 퀘스트 지역을 선택해 운송 그룹을 직접 발사합니다.</SPS_LaunchToDestinationDesc>
+  <SPS_OwnedSettlementsHeader>소유 정착지</SPS_OwnedSettlementsHeader>
+  <SPS_QuestSitesHeader>퀘스트 지역</SPS_QuestSitesHeader>
+  <SPS_SettlementUnavailable>맵이 없거나 현재 진입할 수 없음</SPS_SettlementUnavailable>
+  <SPS_SiteUnavailable>현재 탑승자 또는 진입 조건으로 방문할 수 없음</SPS_SiteUnavailable>
+  <SPS_DestinationOutOfRange>현재 연료로 도달할 수 없음</SPS_DestinationOutOfRange>
+  <SPS_NoDestinations>표시할 목적지가 없습니다.</SPS_NoDestinations>
+  <SPS_LaunchNotReady>현재 운송 그룹은 발사할 수 없습니다.</SPS_LaunchNotReady>
+  <SPS_DestinationNoLongerAvailable>선택한 목적지를 더 이상 사용할 수 없습니다.</SPS_DestinationNoLongerAvailable>
 </LanguageData>
