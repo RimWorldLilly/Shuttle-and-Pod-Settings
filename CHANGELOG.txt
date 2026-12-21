@@ -1,3 +1,7 @@
+v1.1.5
+- [문서] README의 기능 설명을 바탕으로 About 설명에 적재량 분류, 퀘스트 용량 오버라이드, 발사/월드 이동 거리, 셔틀 연료통 및 포드 급유 시설의 적용 범위와 사용법을 상세히 반영
+- [확인] 모드 옵션 목록 아이콘이 RimWorldModBase의 Textures/Lilly_64.png와 동일하며 About의 modIconPath에서 참조되는 것을 확인
+
 v1.1.4
 - [수정] 모드 옵션 적용 완료 알림에서 MessageTypeDefOf를 찾지 못하던 컴파일 오류 수정 (RimWorld 네임스페이스 참조 추가)
 
