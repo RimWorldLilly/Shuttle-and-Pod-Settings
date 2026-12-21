@@ -47,7 +47,7 @@
   <SPS_UnloadSection>셔틀 하차</SPS_UnloadSection>
   <SPS_UnloadShuttleContentsAtOnce>셔틀 하차 시 탑승자와 화물을 한 번에 내리기</SPS_UnloadShuttleContentsAtOnce>
   <SPS_UnloadShuttleContentsAtOnceTip>활성화하면 기본 60틱 간격으로 하나씩 내리는 대신, 한 번의 하차 처리 틱에 가능한 탑승자와 화물을 연속으로 내립니다. 필수 탑승자 제외 등 바닐라 하차 조건은 유지됩니다. 하차 공간이 부족하면 배치할 수 있는 것부터 내리고 다음 하차 시도에서 계속합니다. 운송 포드는 기본 게임에서도 내용물을 한 번에 하차하므로 이 옵션의 영향을 받지 않습니다.</SPS_UnloadShuttleContentsAtOnceTip>
-  <SPS_ApplyExplanation>설정 변경 후 아래 버튼을 눌러 반영하세요. 체크를 해제한 속성은 Def가 처음 로드됐을 때의 값으로 복원됩니다.</SPS_ApplyExplanation>
+  <SPS_ApplyExplanation>아래 버튼을 누르면 입력한 숫자와 체크 상태를 게임 설정 파일에 저장하고, 현재 게임의 셔틀·포드 Def에도 적용합니다. 체크를 해제한 속성은 Def가 처음 로드됐을 때의 값으로 복원됩니다.</SPS_ApplyExplanation>
   <SPS_Apply>변경 사항 적용</SPS_Apply>
   <SPS_ApplyDone>셔틀 및 운송 포드 설정을 적용했습니다.</SPS_ApplyDone>
 </LanguageData>

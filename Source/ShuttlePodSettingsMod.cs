@@ -1,5 +1,6 @@
 using System;
 using System.Reflection;
+using System.Globalization;
 using HarmonyLib;
 using RimWorld;
 using UnityEngine;
@@ -32,6 +33,7 @@ namespace Lilly.ShuttlePodSettings
         public ShuttlePodSettingsMod(ModContentPack content) : base(content)
         {
             Data = GetSettings<ModSettingsData>();
+            InitializeNumericBuffers();
 
             try
             {
@@ -146,11 +148,39 @@ namespace Lilly.ShuttlePodSettings
             if (Widgets.ButtonText(buttonRect, "SPS_Apply".Translate()))
             {
                 DefSettingsController.ApplyCurrentSettings();
+                WriteSettings();
                 Messages.Message("SPS_ApplyDone".Translate(), MessageTypeDefOf.TaskCompletion, false);
             }
 
             listing.End();
             Widgets.EndScrollView();
+        }
+
+        private void InitializeNumericBuffers()
+        {
+            if (Data == null)
+                return;
+
+            imperialCapacityBuffer = FormatFloat(Data.imperialShuttleCapacityKg);
+            otherShuttleCapacityBuffer = FormatFloat(Data.otherShuttleCapacityKg);
+            podCapacityBuffer = FormatFloat(Data.podCapacityKg);
+            fixedLaunchDistanceBuffer = Data.fixedLaunchDistanceMax.ToString(CultureInfo.InvariantCulture);
+            fuelPerTileBuffer = FormatFloat(Data.fuelPerTile);
+            minimumFuelCostBuffer = FormatFloat(Data.minimumFuelCost);
+            launchCooldownBuffer = Data.launchCooldownTicks.ToString(CultureInfo.InvariantCulture);
+            transportShipRangeBuffer = Data.transportShipMaxLaunchDistance.ToString(CultureInfo.InvariantCulture);
+            shuttleFuelCapacityBuffer = FormatFloat(Data.shuttleFuelCapacity);
+            shuttleFuelConsumptionBuffer = FormatFloat(Data.shuttleFuelConsumptionRate);
+            shuttleRainConsumptionBuffer = FormatFloat(Data.shuttleRainFuelConsumption);
+            shuttleAutoRefuelBuffer = FormatFloat(Data.shuttleAutoRefuelPercent);
+            fuelPortCapacityBuffer = FormatFloat(Data.fuelPortCapacity);
+            fuelPortConsumptionBuffer = FormatFloat(Data.fuelPortConsumptionRate);
+            fuelPortAutoRefuelBuffer = FormatFloat(Data.fuelPortAutoRefuelPercent);
+        }
+
+        private static string FormatFloat(float value)
+        {
+            return value.ToString("R", CultureInfo.InvariantCulture);
         }
 
         private static void DrawFloatField(Listing_Standard listing, string label, ref float value, ref string buffer, string tip)

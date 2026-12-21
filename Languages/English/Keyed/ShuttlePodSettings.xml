@@ -47,7 +47,7 @@
   <SPS_UnloadSection>Shuttle unloading</SPS_UnloadSection>
   <SPS_UnloadShuttleContentsAtOnce>Unload eligible shuttle passengers and cargo all at once</SPS_UnloadShuttleContentsAtOnce>
   <SPS_UnloadShuttleContentsAtOnceTip>When enabled, eligible passengers and cargo are unloaded in the same unload tick instead of one item every 60 ticks. Vanilla unload rules, including required-pawn exclusions, remain in effect. If there is not enough room at the landing spot, only items that can be placed are unloaded and the next unload attempt can continue. Transport pods already unload their contents in one operation in the base game and are not affected by this option.</SPS_UnloadShuttleContentsAtOnceTip>
-  <SPS_ApplyExplanation>Press Apply after changing values. Unchecked properties are restored to the values captured when definitions finished loading.</SPS_ApplyExplanation>
+  <SPS_ApplyExplanation>Press Apply to save the numeric values and checkbox states to the game's mod settings file and apply them to the currently loaded shuttle and pod definitions. Unchecked properties are restored to the values captured when definitions finished loading.</SPS_ApplyExplanation>
   <SPS_Apply>Apply changes</SPS_Apply>
   <SPS_ApplyDone>Shuttle and transport pod settings applied.</SPS_ApplyDone>
 </LanguageData>

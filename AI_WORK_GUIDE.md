@@ -63,3 +63,12 @@
 - 숫자 입력 후 적용 버튼을 누르지 않으면 현재 Def에 반영되지 않는다는 안내를 유지한다.
 - 새 설정 필드를 추가하면 ModSettingsData.ExposeData, 한국어/영어 번역, UI, README, CHANGELOG를 함께 갱신한다.
 - 하차 처리 코드를 수정할 때는 `ShipJob_Unload.Drop()`의 바닐라 하차 우선순위, `droppedThings`, `dropMode`, 공간 부족 시 재시도 동작을 보존한다.
+
+
+## 설정 저장 및 숫자 입력 UI
+
+- `ModSettingsData.ExposeData()`는 숫자값과 체크 상태를 모두 `Scribe_Values.Look`로 저장한다.
+- `ShuttlePodSettingsMod` 생성자에서 `GetSettings<ModSettingsData>()` 호출 직후 숫자 입력 버퍼를 반드시 Data의 로드된 값으로 초기화한다. 버퍼가 코드의 기본 문자열(예: "2000")로 남으면 저장된 숫자값이 있어도 설정창에 기본값처럼 표시되며, 사용자가 필드를 편집할 때 저장값을 덮어쓸 수 있다.
+- 숫자 입력 또는 체크 상태를 변경한 뒤 '변경 사항 적용'을 누르면 `DefSettingsController.ApplyCurrentSettings()` 다음에 반드시 `WriteSettings()`를 호출해 설정 파일에 기록한다.
+- RimWorld의 `Mod.GetSettings<T>()` 설정은 세이브별 저장이 아니라 게임의 모드 설정 파일에 저장된다. 문서에서 세이브별이라고 설명하지 않는다.
+- 모드 목록 아이콘은 `About/About.xml`의 `<modIconPath>Lilly_64</modIconPath>`를 사용한다. 실제 텍스처는 `Textures/Lilly_64.png`에 포함하고, `Textures/` 접두사나 `.png` 확장자를 `modIconPath`에 붙이지 않는다. `Lilly-Custom-Gene`의 About 설정을 기준으로 유지한다.
