@@ -103,6 +103,9 @@ namespace Lilly.ShuttlePodSettings
             listing.CheckboxLabeled("SPS_EnableLaunchCooldown".Translate(), ref Data.enableLaunchCooldown);
             if (Data.enableLaunchCooldown)
                 DrawIntField(listing, "SPS_LaunchCooldown".Translate(), ref Data.launchCooldownTicks, ref launchCooldownBuffer, "SPS_CooldownTip".Translate());
+
+            listing.CheckboxLabeled("SPS_IgnoreShuttleWeatherLaunchRestrictions".Translate(), ref Data.ignoreShuttleWeatherLaunchRestrictions);
+            listing.Label("SPS_IgnoreShuttleWeatherLaunchRestrictionsTip".Translate());
             listing.GapLine();
 
             listing.Label("SPS_ShuttleFuelSection".Translate());

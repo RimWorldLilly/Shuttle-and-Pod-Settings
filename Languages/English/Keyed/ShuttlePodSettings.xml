@@ -60,4 +60,6 @@
   <SPS_NoDestinations>No destinations to display.</SPS_NoDestinations>
   <SPS_LaunchNotReady>The transporter group is not ready to launch.</SPS_LaunchNotReady>
   <SPS_DestinationNoLongerAvailable>The selected destination is no longer available.</SPS_DestinationNoLongerAvailable>
+  <SPS_IgnoreShuttleWeatherLaunchRestrictions>Ignore shuttle weather and environmental launch restrictions</SPS_IgnoreShuttleWeatherLaunchRestrictions>
+  <SPS_IgnoreShuttleWeatherLaunchRestrictionsTip>Bypasses weather such as sandstorms and active environmental conditions that block shuttle launch. Pilot, loading, roof, fuel, mass, range, and cooldown restrictions remain. Does not apply to ordinary transport pods without CompShuttle.</SPS_IgnoreShuttleWeatherLaunchRestrictionsTip>
 </LanguageData>

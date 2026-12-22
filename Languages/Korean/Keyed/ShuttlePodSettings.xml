@@ -60,4 +60,6 @@
   <SPS_NoDestinations>표시할 목적지가 없습니다.</SPS_NoDestinations>
   <SPS_LaunchNotReady>현재 운송 그룹은 발사할 수 없습니다.</SPS_LaunchNotReady>
   <SPS_DestinationNoLongerAvailable>선택한 목적지를 더 이상 사용할 수 없습니다.</SPS_DestinationNoLongerAvailable>
+  <SPS_IgnoreShuttleWeatherLaunchRestrictions>셔틀 발사 시 날씨·환경 제한 무시</SPS_IgnoreShuttleWeatherLaunchRestrictions>
+  <SPS_IgnoreShuttleWeatherLaunchRestrictionsTip>모래폭풍 등 날씨와 셔틀 발사를 막는 환경 효과를 무시합니다. 조종사, 적재 완료, 지붕, 연료, 중량, 거리 및 재사용 대기시간 제한은 유지됩니다. CompShuttle이 없는 일반 운송 포드에는 적용되지 않습니다.</SPS_IgnoreShuttleWeatherLaunchRestrictionsTip>
 </LanguageData>

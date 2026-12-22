@@ -9,7 +9,7 @@
 - 저장소: https://github.com/RimWorldLilly/Shuttle-and-Pod-Settings
 - 지원 버전: RimWorld 1.7
 - 의존성: Harmony 3.0
-- 목적: 로드된 모든 호환 셔틀·운송 포드 Def의 적재량, 발사/이동 거리, 연료 관련 수치를 변경하고 셔틀 하차 일괄 처리 옵션을 제공한다.
+- 목적: 로드된 모든 호환 셔틀·운송 포드 Def의 적재량, 발사/이동 거리, 연료 관련 수치를 변경하고 셔틀 발사 날씨 제한 우회 및 하차 일괄 처리 옵션을 제공한다.
 
 ## 2. 현재 구현
 
@@ -18,6 +18,7 @@
 - 일반 셔틀(제국 왕복선 제외)과 비셔틀 운송기의 적재량은 별도 체크박스 및 수치로 관리한다.
 - CompProperties_Launchable의 fixedLaunchDistanceMax, fuelPerTile, minFuelCost, cooldownTicks를 체크된 경우 일괄 변경한다.
 - `CompLaunchable.CompGetGizmosExtra` Harmony postfix가 직접 목적지 발사 명령을 추가한다. 목적지 목록은 플레이어 소유 Settlement와 현재 월드의 Site를 구분해 표시하며, 1.7의 `TransportersArrivalAction_LandInSpecificCell` 및 `TransportersArrivalAction_VisitSite`로 발사·도착을 처리한다.
+- `ignoreShuttleWeatherLaunchRestrictions` 옵션이 켜지면 `CompShuttle.CanLaunch`의 결과 중 현재 날씨(`WeatherDef.preventsShuttleLaunch`) 또는 활성 GameCondition(`GameConditionDef.preventShuttleLaunch`)이 직접 만든 차단만 우회한다. 조종사·적재·지붕·연료·중량·거리·쿨다운 검사는 유지한다.
 - TransportShipDef.maxLaunchDistance는 별도 설정으로 관리한다. 이 값은 셔틀 운송선의 월드 이동/귀환 경로에 사용되므로 CompLaunchable의 발사 거리와 별개다.
 - 셔틀 Def의 CompProperties_Refuelable에서 fuelCapacity, fuelConsumptionRate, fuelConsumptionPerTickInRain, autoRefuelPercent를 변경한다.
 - 운송 포드의 외부 급유 시설은 ThingDef.building.hasFuelingPort가 true인 건물만 대상으로 fuelCapacity, fuelConsumptionRate, autoRefuelPercent를 변경한다.
@@ -36,6 +37,7 @@
 | `Source/HarmonyPatches.cs` | CompTransporter.MassCapacity getter 패치 |
 | `Source/ShipJobUnloadPatch.cs` | 셔틀 하차 시 동일 틱 내 일괄 하차 처리 |
 | `Source/LaunchDestinationPatch.cs` | 소유 정착지 및 퀘스트 지역 목적지 목록과 직접 발사 |
+| `Source/ShuttleWeatherRestrictionsPatch.cs` | 선택적 셔틀 발사 날씨·환경 제한 우회 |
 | `Languages/Korean/Keyed/ShuttlePodSettings.xml` | 한국어 설정 UI |
 | `Languages/English/Keyed/ShuttlePodSettings.xml` | 영어 설정 UI |
 | `About/About.xml` | 메타데이터 및 기능 설명 |
@@ -51,6 +53,7 @@
 - 개별 퀘스트 질량 설정을 전역 값으로 덮어쓰는 기능은 기본 비활성이다. 퀘스트가 지정한 특별 용량을 유지하려면 끈 상태로 둔다.
 - Def 원본 값은 LongEventHandler.ExecuteWhenFinished 시점에 한 번 캡처한다. 다른 모드가 Def 값을 더 늦게 동적으로 변경하는 경우에는 적용 순서 확인이 필요하다.
 - 직접 목적지 발사는 선택 시점에도 `CanLaunch`, 그룹 최소 연료/도달 거리, 목적지 진입 조건을 다시 확인한다. 정착지는 기존 맵으로 직접 착륙하고, Site는 `PawnsArrivalModeDefOf.EdgeDrop`으로 방문한다.
+- 날씨 우회 패치는 `CompShuttle.CanLaunch` getter의 반환 사유가 현재 날씨 또는 `preventShuttleLaunch` GameCondition의 라벨과 일치할 때만 성공으로 바꾼다. 그 밖의 실패 사유는 변경하지 않는다. 기본값은 비활성이다.
 - 실제 게임에서 제국 왕복선 호출, 맵 셔틀, 운송 포드, 모드 추가 수송기, 퀘스트 생성 셔틀을 각각 테스트해야 한다.
 - 아직 로컬 RimWorld 설치 DLL로 컴파일하거나 게임에서 실행 검증한 것은 아니다. 빌드와 플레이 테스트를 실제 수행한 후 이 문장을 갱신한다.
 

@@ -30,6 +30,9 @@ namespace Lilly.ShuttlePodSettings
         public bool enableLaunchCooldown;
         public int launchCooldownTicks;
 
+        // Ignore weather and active game-condition restrictions that specifically block shuttle launch.
+        public bool ignoreShuttleWeatherLaunchRestrictions;
+
         // TransportShipDef range used by shuttle ship jobs and shuttle return travel.
         public bool enableTransportShipRange;
         public int transportShipMaxLaunchDistance = 70;
@@ -80,6 +83,7 @@ namespace Lilly.ShuttlePodSettings
             Scribe_Values.Look(ref minimumFuelCost, "minimumFuelCost", 0f);
             Scribe_Values.Look(ref enableLaunchCooldown, "enableLaunchCooldown", false);
             Scribe_Values.Look(ref launchCooldownTicks, "launchCooldownTicks", 0);
+            Scribe_Values.Look(ref ignoreShuttleWeatherLaunchRestrictions, "ignoreShuttleWeatherLaunchRestrictions", false);
             Scribe_Values.Look(ref enableTransportShipRange, "enableTransportShipRange", false);
             Scribe_Values.Look(ref transportShipMaxLaunchDistance, "transportShipMaxLaunchDistance", 70);
 
