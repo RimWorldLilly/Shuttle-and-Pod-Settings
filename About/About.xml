@@ -20,23 +20,30 @@
     <li>brrainz.harmony</li>
   </loadAfter>
   <description>[한국어]
-셔틀과 운송 포드의 적재, 발사, 연료 관리를 통합하고, 셔틀의 날씨 및 환경에 따른 발사 제한을 선택적으로 조정할 수 있도록 합니다.
+RimWorld 1.7 / Odyssey의 셔틀, 운송 포드 및 기타 운송기의 적재량·발사 거리·연료 설정을 통합 관리하는 모드입니다. 로드된 운송 관련 Def를 검색해 종류별 설정을 제공하고, 셔틀 전용 발사 환경 옵션과 목적지 직접 발사 기능도 추가합니다.
+
+[주요 기능]
+• 적재 용량: 제국 왕복선, CompShuttle 기반 기타 셔틀, CompTransporter 기반 운송 포드·운송기를 구분해 적재량을 설정합니다. 퀘스트/개별 적재량은 기본적으로 존중하며, 선택적으로 전역 설정으로 덮어쓸 수 있습니다.
+• 발사 및 이동: 최대 발사 거리, 타일당 연료 소모, 최소 연료, 재사용 대기시간, TransportShipDef의 월드 이동 거리를 설정합니다.
+• 셔틀 발사 환경 제한: 날씨 및 GameCondition의 셔틀 발사 차단을 선택적으로 무시합니다. 파일럿, 적재, 지붕, 연료, 거리, 쿨다운 등 다른 발사 조건은 유지합니다. CompShuttle이 없는 운송 포드에는 적용되지 않습니다.
+• 목적지 직접 발사: 셔틀/운송기에서 플레이어 소유 정착지 또는 현재 월드의 퀘스트 지역을 선택해 발사할 수 있습니다. 목적지 진입 가능 여부와 최소 연료 기준 도달 가능성을 검사합니다.
+• 셔틀 연료통: 연료 저장량, 소비율, 우천 시 틱당 소비량 및 자동 보충 기준을 설정합니다.
+• 운송 포드 급유 시설: 급유 포트가 있는 건물의 연료 저장량·소비율·자동 보충 기준을 조정합니다. 일반 발전기나 작업대는 대상이 아닙니다.
+• 셔틀 일괄 하차: 선택 옵션으로 착륙 후 가능한 탑승자와 화물을 같은 하차 처리 틱에 연속으로 내립니다. 배치 공간이 부족하면 배치 가능한 항목까지만 처리합니다.
+
+[사용 방법]
+옵션 > 모드 설정 > Shuttle & Pod Settings에서 변경할 속성을 활성화하고 수치를 입력한 뒤 변경 사항 적용을 누릅니다. 설정은 게임 전역 Mod Settings에 저장되며 재시작 후에도 유지됩니다.
+
+[적용 범위와 주의사항]
+Def 검색은 게임 Def 로드 이후 수행합니다. 퀘스트가 지정한 개별 적재량을 전역 설정으로 덮어쓰면 퀘스트 의도와 다른 용량이 적용될 수 있으므로 해당 옵션은 기본적으로 꺼져 있습니다. 셔틀 날씨 우회는 CompShuttle을 가진 셔틀만 대상으로 합니다.
 
 [English]
-Unifies cargo, launch, and fuel settings for shuttles and transport pods, with an option to bypass weather and environmental launch restrictions for shuttles.
+A unified RimWorld 1.7/Odyssey settings mod for shuttles, transport pods, and other transporters. Configure cargo capacity by transporter type, launch range, fuel use, cooldown, shuttle fuel tanks, and fueling-port buildings. Optional features include bypassing shuttle weather/GameCondition launch blocks (without bypassing pilot, roof, cargo, fuel, range, or cooldown checks), direct launch to owned settlements or quest sites, and batch unloading of shuttle passengers and cargo. Quest-specific capacity overrides are respected by default. Requires Harmony 3.0.
 
-[설명서]
-한국어: https://github.com/RimWorldLilly/Shuttle-and-Pod-Settings/blob/main/README.ko.md
-English: https://github.com/RimWorldLilly/Shuttle-and-Pod-Settings/blob/main/README.en.md
+More details:
+https://github.com/RimWorldLilly/Shuttle-and-Pod-Settings/blob/main/README.ko.md
 
-[저작권 및 라이선스]
-저작권자: Copyright (C) 2026 Lilly
-라이선스: GNU General Public License v3.0 only (GPL-3.0-only)
-라이선스 전문: https://github.com/RimWorldLilly/Shuttle-and-Pod-Settings/blob/main/LICENSE
-
-[Copyright &amp; License]
-Copyright holder: Copyright (C) 2026 Lilly
-License: GNU General Public License v3.0 only (GPL-3.0-only)
-Full license text: https://github.com/RimWorldLilly/Shuttle-and-Pod-Settings/blob/main/LICENSE</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.4.11</modVersion>
+Source code:
+https://github.com/RimWorldLilly/Shuttle-and-Pod-Settings</description>
+  <modVersion IgnoreIfNoMatchingField="True">1.4.12</modVersion>
 </ModMetaData>
